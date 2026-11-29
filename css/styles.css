@@ -269,6 +269,13 @@ body.dark-mode .project-image {
     border-color: #3a3a3a;
 }
 
+/* The featured card spans the full row, so cap its screenshot near the size of the others. */
+.project-featured .project-image {
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
 /* Writing section: list of article links. */
 .writing-list {
     display: flex;
