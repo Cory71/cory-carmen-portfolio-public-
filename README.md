@@ -103,7 +103,7 @@ The site presents five projects with descriptive cards:
 
 - **StockGrader (capstone)** — full-stack app that grades stocks A–F (React, Vite,
   Express, MongoDB, JWT, Google OAuth, Finnhub). Live and public.
-- **BC Marine (web & mobile app)** — live marine data for 40+ BC coast locations,
+- **BC Marine (web & mobile app)** — live marine data for 56 BC coast locations,
   as a public web app and a React Native app sharing one data layer (React 19,
   Vite, Expo, Vercel Functions). Live and public.
 - **Weather Forecasting App** — React weather dashboard with a five-day forecast.

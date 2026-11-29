@@ -271,7 +271,7 @@
                         <span class="project-status completed">Live &middot; Ongoing</span>
                       </div>
                       <p class="project-meta"><strong>Built With:</strong> React, Vite, React Router, Bootstrap, Recharts, jsPDF, Node.js, Express.js, MongoDB, JWT, Google OAuth, Finnhub API, XBRL financial data, GitHub Actions</p>
-                      <p><strong>What It Does:</strong> A full-stack web app that grades 165 publicly traded companies on an A–F scale by analyzing five fundamental financial criteria from Finnhub data, turning complex numbers into a quick, easy-to-read assessment. Grades are refreshed automatically every morning, and the app is backed by 332 automated tests.</p>
+                      <p><strong>What It Does:</strong> A full-stack web app that grades 165 publicly traded companies on an A–F scale by analyzing five fundamental financial criteria from Finnhub data, turning complex numbers into a quick, easy-to-read assessment. Grades are refreshed automatically every morning, and the app is backed by 350+ automated tests.</p>
                       <ul class="project-points">
                         <li>Pairs a React and Vite frontend with an Express, MongoDB, and Finnhub-powered backend API.</li>
                         <li>Lets anyone grade a stock without an account; signing in with email/password or Google adds a watchlist that tracks grade changes, search history, and a compare view for two to three stocks.</li>
@@ -284,6 +284,7 @@
                       <p class="project-focus"><strong>What I Learned:</strong> Building and deploying a complete full-stack app end to end, wiring a React frontend to an authenticated Express and MongoDB API with third-party data and OAuth — then running it like a real product: scheduled jobs, shared rate limits, and tracing unexpected grade changes back to the data.</p>
                       <!-- Capstone is split into separate public frontend and backend repositories. -->
                       <p><a class="project-link" href="https://stock-advisor-frontend.vercel.app" target="_blank" rel="noopener noreferrer">View Live Site</a></p>
+                      <p class="project-note">The API runs on Render's free tier, so the first grade may take about 20 seconds while the server wakes.</p>
                       <p><a class="project-link" href="https://github.com/Cory71/stock-advisor-frontend" target="_blank" rel="noopener noreferrer">View Frontend Repository</a></p>
                       <p><a class="project-link" href="https://github.com/Cory71/stock-advisor-backend" target="_blank" rel="noopener noreferrer">View Backend Repository</a></p>
                       <p><a class="project-link" href="writing/stockgrader-case-study.html">Read the case study →</a></p>
@@ -296,16 +297,17 @@
                         <h4>BC Marine (Web &amp; Mobile App)</h4>
                         <span class="project-status completed">Live &middot; Ongoing</span>
                       </div>
-                      <p class="project-meta"><strong>Built With:</strong> React 19, Vite, React Router, Expo SDK 57, React Native, JavaScript (ES modules), Vercel Functions, Vitest, Testing Library, ESLint, GitHub Actions</p>
-                      <p><strong>What It Does:</strong> Live tides, wind, waves, tidal currents, and Environment Canada marine forecasts for 40+ locations on the BC coast. It started as an Expo / React Native mobile app and is now also a public web app, with both sharing one data layer.</p>
+                      <p class="project-meta"><strong>Built With:</strong> React 19, Vite, React Router, Expo SDK 58, React Native, JavaScript (ES modules), Vercel Functions, Vitest, Testing Library, ESLint, GitHub Actions</p>
+                      <p><strong>What It Does:</strong> Live tides, wind, waves, tidal currents, and Environment Canada marine forecasts for 56 locations on the BC coast, each matched to its own DFO tide station, plus about 290 more tide stations reachable by search. It started as an Expo / React Native mobile app and is now also a public web app, with both sharing one data layer.</p>
                       <ul class="project-points">
                         <li>Web app built with Vite and React 19 on Vercel: a desktop station sidebar, a phone-friendly drawer, tides / weather / currents views, a hand-built SVG tide chart, and shareable links like <code>/tides?station=tofino</code>.</li>
-                        <li>npm workspaces monorepo with <code>apps/web</code>, <code>apps/mobile</code>, and a plain-JS <code>packages/shared</code> data layer used by both apps.</li>
-                        <li>An allowlisted Vercel serverless proxy for Environment Canada's feeds (which block browser requests), CDN-cached for 30 minutes.</li>
+                        <li>Live readings from 40 nearby lighthouses and ocean buoys (Environment Canada and NOAA), each with its own page of 12-hour charts.</li>
+                        <li>Covers all 17 Environment Canada BC marine forecast areas, shows active warnings most severe first, and lets you search any BC coastal place name to find the nearest station.</li>
+                        <li>Settings remembered on each device: light/dark theme, the station the app opens with, and units for wind, height, temperature, distance, pressure, and a 12- or 24-hour clock.</li>
+                        <li>npm workspaces monorepo with <code>apps/web</code>, <code>apps/mobile</code>, and a plain-JS <code>packages/shared</code> data layer used by both apps, plus allowlisted Vercel proxies for the Environment Canada and NOAA feeds that block browser requests.</li>
                         <li>Shows BC time for every viewer, with daylight-saving edge cases tested — CI even caught BC's move to permanent UTC−7 on Nov 1, 2026.</li>
-                        <li>Audited all 41 locations against DFO's station catalogue: 23 were showing tides from 20–218 km away, and each now uses its own verified station.</li>
-                        <li>Each data source renders as soon as it arrives; swapping axios for <code>fetch</code> and code-splitting cut the first JavaScript download from 125 KB to 86 KB gzipped.</li>
-                        <li>77 Vitest tests, ESLint, and GitHub Actions CI; Lighthouse desktop scores of 98–100 Performance and 100 for Accessibility, Best Practices, and SEO.</li>
+                        <li>Audited every location against DFO's station catalogue: 23 of the original 41 were showing tides from 20–218 km away, and each now uses its own verified station.</li>
+                        <li>236 Vitest tests, ESLint, and GitHub Actions CI; Lighthouse desktop scores of 98+ Performance and 100 Accessibility.</li>
                       </ul>
                       <p class="project-focus"><strong>How I Built It:</strong> I designed the app and wrote the design spec and build plan, including the key decisions: a shared data package, Vercel hosting, JavaScript, BC time in shared code, and an allowlisted proxy. Implementation was AI-assisted (Claude Code), with tests written first and every step checked in a browser or on a phone.</p>
                       <!-- Only public repositories get direct GitHub links for visitors. -->
@@ -327,6 +329,8 @@
                         <li>Supports local accounts or optional Auth0 login, with sessions persisted in MongoDB across server restarts.</li>
                         <li>Offers full CRUD on notes, scoped search, and pin/unpin with manual reordering.</li>
                         <li>Includes a dark/light theme that follows the OS setting with a manual override, plus a REST API at /api/notes.</li>
+                        <li>Returns proper 401 and 400 errors from the API, shows friendly 404 and error pages, and only links an Auth0 login to an existing account when the email is verified.</li>
+                        <li>Tested with Mocha and Chai against a separate test database.</li>
                       </ul>
                       <p class="project-focus"><strong>What I Learned:</strong> Building an authenticated full-stack app with sessions, ownership-based authorization, CRUD workflows, and a matching REST API on MongoDB.</p>
                       <!-- Only public repositories get direct GitHub links for visitors. -->
@@ -345,7 +349,7 @@
                       <p class="project-meta"><strong>Built With:</strong> React, JavaScript, Material UI, OpenWeatherMap API, Browser Geolocation API</p>
                       <p><strong>What It Does:</strong> A weather app that lets users search for any city or detect their own location, then view current conditions plus a five-day forecast, with support for light/dark mode and Celsius/Fahrenheit switching.</p>
                       <ul class="project-points">
-                        <li>Fetches live weather data through the OpenWeatherMap API.</li>
+                        <li>Fetches live weather data through the OpenWeatherMap API, grouping forecast days by the searched city's own clock and showing its local time, rain chance, and rain or snow totals.</li>
                         <li>Detects the current location with one button press, turning coordinates into a city name with reverse geocoding.</li>
                         <li>Saves favorite cities in the browser so they can be reloaded from the settings menu on a later visit.</li>
                         <li>Follows the device light or dark setting by default, with a manual override that survives a reload.</li>

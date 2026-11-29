@@ -886,7 +886,7 @@ function getSpotlightFocus(card) {
         'Portfolio Website': 'Built one polished site that mixes portfolio content with live widgets and theme controls.',
         'Note-Taking App': 'Practiced full-stack CRUD flows, server rendering, and database-backed note management.',
         'Weather Forecasting App': 'Built a clean React weather dashboard with reusable components, live API data, and theme controls.',
-        'BC Marine (Web & Mobile App)': 'Live tides, wind, waves, and currents for 40+ BC coast locations, as a public web app and a React Native app sharing one data layer.',
+        'BC Marine (Web & Mobile App)': 'Live tides, wind, waves, and currents for 56 BC coast locations, as a public web app and a React Native app sharing one data layer.',
         'StockGrader (Capstone)': 'Built and deployed a full-stack app that grades stocks A–F, pairing a React frontend with an authenticated Express and MongoDB API.'
     };
 
