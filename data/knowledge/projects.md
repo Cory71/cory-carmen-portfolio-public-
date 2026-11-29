@@ -160,7 +160,7 @@ API-driven views, browser geolocation and storage, and a polished user interface
 Live site: https://skycast-nine-livid.vercel.app/
 Repo: https://github.com/Cory71/weather-app-cs
 
-## Note-Taking App
+## PenPoints (Note-Taking App)
 
 **Built with:** JavaScript, Node.js, Express, MongoDB, Mongoose, EJS, Passport,
 Auth0.

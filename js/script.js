@@ -37,6 +37,24 @@ function initPortfolioApp() {
     initScrollToTop();
     initTypingAnimation();
     initSettings();
+    wakeSleepingApps();
+}
+
+// Wake sleeping apps
+// StockGrader's API and PenPoints run on Render's free tier, which sleeps after
+// about 15 minutes idle and takes 20-60 seconds to wake. Pinging them when the
+// portfolio loads means they are usually awake by the time a visitor clicks through.
+const SLEEPING_APP_URLS = [
+    'https://stock-advisor-backend-j9gw.onrender.com/',
+    'https://note-taking-app-mt.onrender.com/'
+];
+
+function wakeSleepingApps() {
+    SLEEPING_APP_URLS.forEach(url => {
+        // "no-cors" sends the request without needing CORS headers back.
+        // We only want the wake-up, so the response and any error are ignored.
+        fetch(url, { mode: 'no-cors' }).catch(() => {});
+    });
 }
 
 // Configuration helpers
@@ -871,7 +889,7 @@ function getSpotlightMeta(card) {
     const projectTitle = card.querySelector('h4')?.textContent?.trim() || 'Project';
     const spotlightMetaByProject = {
         'Portfolio Website': 'HTML, CSS, JavaScript, Bootstrap, APIs',
-        'Note-Taking App': 'JavaScript, EJS, Node.js, MongoDB',
+        'PenPoints (Note-Taking App)': 'JavaScript, EJS, Node.js, MongoDB',
         'Weather Forecasting App': 'React, JavaScript, weather APIs',
         'BC Marine (Web & Mobile App)': 'React 19, Vite, React Native, Expo, Vercel Functions',
         'StockGrader (Capstone)': 'React, Vite, Node, Express, MongoDB, JWT, Finnhub'
@@ -884,7 +902,7 @@ function getSpotlightFocus(card) {
     const projectTitle = card.querySelector('h4')?.textContent?.trim() || 'Project';
     const spotlightFocusByProject = {
         'Portfolio Website': 'Built one polished site that mixes portfolio content with live widgets and theme controls.',
-        'Note-Taking App': 'Practiced full-stack CRUD flows, server rendering, and database-backed note management.',
+        'PenPoints (Note-Taking App)': 'Practiced full-stack CRUD flows, server rendering, and database-backed note management.',
         'Weather Forecasting App': 'Built a clean React weather dashboard with reusable components, live API data, and theme controls.',
         'BC Marine (Web & Mobile App)': 'Live tides, wind, waves, and currents for 56 BC coast locations, as a public web app and a React Native app sharing one data layer.',
         'StockGrader (Capstone)': 'Built and deployed a full-stack app that grades stocks A–F, pairing a React frontend with an authenticated Express and MongoDB API.'

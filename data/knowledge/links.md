@@ -10,7 +10,7 @@
 
 - StockGrader (capstone) live: https://stock-advisor-frontend.vercel.app
 - Weather Forecasting App live: https://skycast-nine-livid.vercel.app/
-- Note-Taking App live: https://note-taking-app-mt.onrender.com
+- PenPoints (Note-Taking App) live: https://note-taking-app-mt.onrender.com
 
 ## Contact
 

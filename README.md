@@ -108,7 +108,7 @@ The site presents five projects with descriptive cards:
   Vite, Expo, Vercel Functions). Live and public.
 - **Weather Forecasting App** — React weather dashboard with a five-day forecast.
   Live and public.
-- **Note-Taking App** — authenticated full-stack CRUD notes app (Node, Express,
+- **PenPoints (Note-Taking App)** — authenticated full-stack CRUD notes app (Node, Express,
   MongoDB, Passport, Auth0). Live and public.
 - **Portfolio Website** — this site, combining branding content with live widgets
   and the AI assistant.
