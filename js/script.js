@@ -839,20 +839,24 @@ function showNotification(message) {
     }, 4000);
 }
 
+// Total automated tests across projects, rounded down.
+// Nov 29, 2026: StockGrader 352 (155 frontend + 197 backend) + BC Marine 236 = 588.
+// Update this when the test suites grow.
+const AUTOMATED_TESTS_LABEL = '580+';
+
 // Sidebar widget helpers
 function initQuickStatsWidget() {
     const completedProjects = document.querySelectorAll('.project-status.completed').length;
     const liveProjects = countLiveProjects();
-    const focusAreas = document.querySelectorAll('.learning-item').length;
 
     const completedProjectsCount = document.getElementById('completedProjectsCount');
     const liveProjectsCount = document.getElementById('liveProjectsCount');
-    const focusAreasCount = document.getElementById('focusAreasCount');
+    const automatedTestsCount = document.getElementById('automatedTestsCount');
     const featuredReposCount = document.getElementById('publicReposCount');
 
     if (completedProjectsCount) completedProjectsCount.textContent = completedProjects;
     if (liveProjectsCount) liveProjectsCount.textContent = liveProjects;
-    if (focusAreasCount) focusAreasCount.textContent = focusAreas;
+    if (automatedTestsCount) automatedTestsCount.textContent = AUTOMATED_TESTS_LABEL;
     // Count only the curated showcase repos, so old classwork never inflates it.
     if (featuredReposCount) featuredReposCount.textContent = FEATURED_GITHUB_REPOS.length;
 }
